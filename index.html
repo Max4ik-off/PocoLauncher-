@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b09">
+<title>PocoLauncher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080b09;
+  --panel: #101612;
+  --green: #83f28f;
+  --text: #e8eee9;
+  --muted: #849188;
+  --border: #202b23;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Roboto Mono', monospace;
+}
+header {
+  height: 76px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+.logo span { color: var(--green); }
+nav { display: flex; gap: 28px; }
+nav a {
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: none;
+  transition: all .25s ease;
+}
+nav a:hover { color: var(--green); }
+.hero {
+  min-height: 570px;
+  padding: 120px 8% 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border);
+}
+.tag {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+h1 {
+  font-size: clamp(36px, 7vw, 76px);
+  line-height: 1.15;
+  letter-spacing: -4px;
+  max-width: 850px;
+  margin: 0;
+}
+h1 span { color: var(--green); }
+.hero p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  max-width: 550px;
+  margin-top: 25px;
+}
+.button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 15px 23px;
+  border-radius: 12px;
+  background: var(--green);
+  color: #071009;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all .25s ease;
+}
+.button:hover {
+  background: #a4ffad;
+  transform: translateY(-2px);
+}
+section {
+  padding: 85px 8%;
+  border-bottom: 1px solid var(--border);
+}
+.section-label {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+h2 {
+  font-size: 28px;
+  margin: 16px 0 35px;
+  letter-spacing: -1px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.card {
+  padding: 30px;
+  min-height: 180px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: all .25s ease;
+}
+.card:hover { background: var(--panel); }
+.card .number {
+  color: var(--green);
+  font-size: 11px;
+}
+.card h3 { font-size: 16px; margin-top: 28px; }
+.card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+.download {
+  background: var(--panel);
+  text-align: center;
+}
+.download p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.download .button { margin-top: 20px; }
+footer {
+  padding: 28px 8%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+}
+footer span { color: var(--green); }
+@media(max-width:600px) {
+  header { padding: 0 5%; }
+  nav { gap: 12px; }
+  nav a { font-size: 10px; }
+  .hero { padding: 90px 6%; min-height: 500px; }
+  h1 { letter-spacing: -2px; }
+  section { padding: 65px 6%; }
+  footer { padding: 25px 6%; gap: 15px; flex-wrap: wrap; }
+}
+</style>
+
+
+
+
+
+<style id="poco-compact">
+.poco-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex-wrap:nowrap!important;width:100%;padding:10px 12px!important;background:#08130df5!important;overflow:hidden}
+.poco-header .logo{font-size:clamp(10px,3vw,16px)!important;white-space:nowrap!important;flex-shrink:0!important;letter-spacing:-.7px}
+.poco-header .logo span{color:#83f28f}
+.poco-nav{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:4px!important;min-width:0!important;flex:1!important;overflow-x:auto!important;scrollbar-width:none!important}
+.poco-nav::-webkit-scrollbar{display:none}
+.poco-nav .poco-tab{flex:0 0 auto!important;padding:8px 7px!important;font-size:clamp(8px,2.4vw,11px)!important;white-space:nowrap!important;border:1px solid #ffffff20!important;border-radius:9px!important;background:#14251a!important;color:#e5f5e8!important;cursor:pointer}
+.poco-nav .poco-tab.active{background:#83f28f!important;color:#07140a!important;border-color:#83f28f!important}
+.poco-page{display:none}
+.poco-page.active{display:block}
+@media(max-width:380px){.poco-header{padding:8px 6px!important;gap:5px!important}.poco-header .logo{font-size:10px!important}.poco-nav .poco-tab{padding:7px 5px!important;font-size:8px!important}}
+</style>
+<style id="poco-glass-restore">
+:root{--green:#83f28f;--line:#ffffff20}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:radial-gradient(ellipse at 50% 0%,#173b24,#08110b 55%,#050806)!important;
+ background-attachment:fixed!important;
+ color:#eaffed!important;
+}
+header{
+ position:sticky;top:0;z-index:100;
+ background:rgba(7,17,10,.82)!important;
+ backdrop-filter:blur(14px);
+ -webkit-backdrop-filter:blur(14px);
+ border-bottom:1px solid var(--line);
+ box-shadow:0 5px 20px #0004;
+}
+h1,h2,h3{color:#effff1!important;letter-spacing:-1px}
+p{color:#b9cbbd;line-height:1.8}
+.card,.feature,.feature-card,article,.download{
+ background:linear-gradient(145deg,rgba(23,41,29,.78),rgba(12,23,16,.82))!important;
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+ border:1px solid #ffffff20!important;
+ border-radius:22px!important;
+ box-shadow:0 10px 25px #0003,inset 0 1px 0 #ffffff12!important;
+ transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease!important;
+}
+.card:hover,.feature:hover,.feature-card:hover,article:hover{
+ transform:translateY(-5px);
+ border-color:#83f28f88!important;
+ box-shadow:0 14px 30px #0005,0 0 18px #83f28f18!important;
+}
+.button,.button:visited,.button:focus{
+ background:linear-gradient(135deg,#a4ffad,#63d978)!important;
+ color:#07140a!important;
+ -webkit-text-fill-color:#07140a!important;
+ border:1px solid #c0ffca!important;
+ border-radius:14px!important;
+ padding:15px 24px!important;
+ font-weight:900!important;
+ box-shadow:0 5px 18px #83f28f25!important;
+ transition:transform .2s,box-shadow .2s!important;
+}
+.button:hover{transform:translateY(-3px);box-shadow:0 8px 28px #83f28f55!important}
+.button:active{transform:scale(.97)}
+.hero{animation:pocoFadeUp .8s ease both}
+.card{animation:pocoFadeUp .7s ease both}
+.card:nth-child(2){animation-delay:.12s}
+.card:nth-child(3){animation-delay:.24s}
+.tag{color:#83f28f}
+a{transition:color .2s}
+::selection{background:#83f28f;color:#061008}
+@keyframes pocoFadeUp{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:600px){
+ h1{font-size:clamp(30px,9vw,48px)}
+ .card,.feature,.feature-card{border-radius:17px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<style id="poco-winter-details">
+/* WINTER GLASS DETAILS */
+body{
+ overflow-x:hidden;
+ background-image:
+  radial-gradient(ellipse at 12% 18%,#1b563455,transparent 35%),
+  radial-gradient(ellipse at 88% 42%,#176b6b22,transparent 38%),
+  radial-gradient(ellipse at 50% 0%,#173b24,#08110b 55%,#050806)!important;
+}
+body:before{
+ content:"";
+ position:fixed;inset:0;pointer-events:none;z-index:1;
+ opacity:.18;
+ background-image:radial-gradient(#baffc4 0.7px,transparent 0.7px);
+ background-size:34px 34px;
+ mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+.hero{
+ position:relative;
+ isolation:isolate;
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ width:240px;height:240px;
+ right:3%;top:10%;
+ border-radius:50%;
+ background:radial-gradient(circle,#83f28f18,transparent 70%);
+ filter:blur(8px);
+ z-index:-1;
+ pointer-events:none;
+}
+.hero .tag{
+ display:inline-block;
+ padding:8px 13px;
+ border:1px solid #83f28f55;
+ border-radius:30px;
+ background:#83f28f0d;
+ box-shadow:0 0 22px #83f28f12;
+}
+.card,.download{
+ position:relative;
+ overflow:hidden;
+}
+.card:before,.download:before{
+ content:"";
+ position:absolute;inset:0;
+ pointer-events:none;
+ background:linear-gradient(125deg,#ffffff0c,transparent 35%,transparent 70%,#83f28f09);
+}
+.card:after{
+ content:"✧";
+ position:absolute;right:17px;top:12px;
+ color:#a4ffad66;font-size:23px;
+ pointer-events:none;
+}
+h1 span{
+ text-shadow:0 0 22px #83f28f44;
+}
+.button{
+ position:relative;
+ overflow:hidden;
+}
+.button:after{
+ content:"";
+ position:absolute;top:-50%;left:-80%;
+ width:45%;height:200%;
+ transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,#ffffff66,transparent);
+ transition:left .65s ease;
+}
+.button:hover:after{left:140%}
+section h2{
+ text-shadow:0 0 18px #83f28f18;
+}
+footer{
+ border-top:1px solid #83f28f22;
+ background:linear-gradient(90deg,#08130d,#102319,#08130d);
+}
+#poco-snow{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:20;
+}
+@media(max-width:600px){
+ .hero:before{width:150px;height:150px}
+}
+@media(prefers-reduced-motion:reduce){
+ .button:after{display:none}
+}
+</style>
+
+<style id="poco-premium-style">
+/* POCOLAUNCHER PREMIUM DARK GLASS */
+html{scroll-behavior:smooth}
+body{
+ position:relative;
+ overflow-x:hidden;
+ background:
+  radial-gradient(ellipse at 50% -10%,#245333 0%,transparent 48%),
+  radial-gradient(ellipse at 0% 48%,#123c27 0%,transparent 40%),
+  radial-gradient(ellipse at 100% 75%,#12352b 0%,transparent 42%),
+  linear-gradient(160deg,#07130c,#09170f 48%,#040906)!important;
+ background-attachment:fixed!important;
+ color:#eaffed!important;
+}
+body:after{
+ content:"";
+ position:fixed;inset:0;
+ pointer-events:none;z-index:0;
+ opacity:.16;
+ background-image:
+  linear-gradient(#83f28f08 1px,transparent 1px),
+  linear-gradient(90deg,#83f28f08 1px,transparent 1px);
+ background-size:48px 48px;
+ mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+body>*:not(#poco-snow):not(script){position:relative;z-index:2}
+header{
+ position:sticky;top:0;z-index:30;
+ background:rgba(5,16,9,.78)!important;
+ backdrop-filter:blur(18px) saturate(140%);
+ -webkit-backdrop-filter:blur(18px) saturate(140%);
+ border-bottom:1px solid #a4ffad25!important;
+ box-shadow:0 8px 35px #0005,0 1px 0 #83f28f0b;
+}
+.logo{
+ font-weight:900!important;
+ letter-spacing:-1px;
+ text-shadow:0 0 22px #83f28f25;
+}
+.logo span{color:#83f28f!important}
+.hero{
+ position:relative;
+ isolation:isolate;
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ width:360px;height:360px;
+ top:2%;right:-5%;
+ z-index:-1;
+ border-radius:50%;
+ background:radial-gradient(circle,#83f28f20 0%,#27b76b0b 40%,transparent 70%);
+ filter:blur(12px);
+ animation:pocoAura 8s ease-in-out infinite alternate;
+}
+.hero:after{
+ content:"✧     ·       ✦       ·      ✧";
+ position:absolute;right:5%;top:12%;
+ color:#c2ffd033;font-size:19px;
+ letter-spacing:14px;pointer-events:none;
+}
+.tag{
+ display:inline-block;
+ padding:9px 14px;
+ color:#a4ffad!important;
+ border:1px solid #83f28f55;
+ border-radius:30px;
+ background:#83f28f0c;
+ box-shadow:0 0 25px #83f28f12,inset 0 0 12px #83f28f08;
+}
+h1{
+ text-shadow:0 5px 35px #0008;
+}
+h1 span{
+ color:#83f28f!important;
+ text-shadow:0 0 12px #83f28f55,0 0 38px #83f28f22;
+}
+h2{ text-shadow:0 0 24px #83f28f16 }
+p{color:#bed1c2;line-height:1.85}
+.section-label{
+ color:#83f28f!important;
+ letter-spacing:3px;
+ text-shadow:0 0 15px #83f28f55;
+}
+.card,.feature,.feature-card,article,.download{
+ position:relative;
+ overflow:hidden;
+ background:
+  linear-gradient(145deg,rgba(28,53,36,.78),rgba(8,21,13,.88))!important;
+ border:1px solid #caffd027!important;
+ border-radius:22px!important;
+ backdrop-filter:blur(16px) saturate(135%);
+ -webkit-backdrop-filter:blur(16px) saturate(135%);
+ box-shadow:
+  0 15px 40px #0004,
+  inset 0 1px 0 #ffffff12,
+  inset 0 -1px 0 #83f28f0b!important;
+ transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease!important;
+}
+.card:before,.download:before{
+ content:"";
+ position:absolute;inset:0;
+ pointer-events:none;
+ background:linear-gradient(125deg,#ffffff12,transparent 28%,transparent 72%,#83f28f0c);
+}
+.card:after{
+ content:"✧";
+ position:absolute;right:17px;top:12px;
+ color:#a4ffad66;font-size:24px;
+ text-shadow:0 0 15px #83f28f77;
+}
+.card:hover,.feature:hover,.feature-card:hover,article:hover{
+ transform:translateY(-7px);
+ border-color:#83f28f88!important;
+ box-shadow:0 22px 48px #0006,0 0 25px #83f28f16,inset 0 1px 0 #ffffff20!important;
+}
+.number{
+ color:#83f28f!important;
+ letter-spacing:2px;
+ text-shadow:0 0 15px #83f28f44;
+}
+.button,.button:visited,.button:focus{
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(120deg,#b7ffc0,#83f28f 48%,#50ca70)!important;
+ color:#07140a!important;
+ -webkit-text-fill-color:#07140a!important;
+ border:1px solid #d0ffd6!important;
+ border-radius:14px!important;
+ padding:15px 24px!important;
+ font-weight:900!important;
+ box-shadow:0 7px 25px #83f28f35,inset 0 1px 0 #ffffff99!important;
+ transition:transform .22s,box-shadow .22s,filter .22s!important;
+}
+.button:after{
+ content:"";
+ position:absolute;top:-60%;left:-90%;
+ width:45%;height:220%;
+ transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,#ffffffaa,transparent);
+ transition:left .65s ease;
+}
+.button:hover{
+ transform:translateY(-3px);
+ filter:brightness(1.08);
+ box-shadow:0 12px 35px #83f28f55!important;
+}
+.button:hover:after{left:150%}
+.button:active{transform:scale(.97)}
+footer{
+ background:linear-gradient(90deg,#07120b,#102319,#07120b)!important;
+ border-top:1px solid #83f28f25;
+}
+footer span{color:#83f28f}
+a{transition:color .2s}
+::selection{background:#83f28f;color:#061008}
+@keyframes pocoAura{
+ from{transform:scale(.9);opacity:.65}
+ to{transform:scale(1.12);opacity:1}
+}
+@keyframes pocoGlow{
+ 0%,100%{opacity:.55}
+ 50%{opacity:1}
+}
+@media(max-width:600px){
+ .hero:before{width:220px;height:220px}
+ .card,.feature,.feature-card,.download{border-radius:18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+
+
+<canvas id="poco-snow" aria-hidden="true"></canvas>
+
+<header><div class="logo">POCO<span>LAUNCHER</span></div></header>
+
+<main>
+  <div class="hero">
+    <div class="tag">// MINECRAFT LAUNCHER</div>
+    <h1>ИГРАЙ.<br>СОЗДАВАЙ.<br><span>ИССЛЕДУЙ.</span></h1>
+    <p>
+      PocoLauncher — удобный способ запускать Minecraft,
+      управлять модами и создавать собственные игровые сборки.
+    </p>
+    <a class="button" href="#download">[ СКАЧАТЬ LAUNCHER ]</a>
+  </div>
+
+  <section id="features">
+    <div class="section-label">// 01 — FEATURES</div>
+    <h2>Возможности</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="number">01 / MODS</div>
+        <h3>Моды</h3>
+        <p>Управляй модами и расширяй возможности Minecraft.</p>
+      </div>
+      <div class="card">
+        <div class="number">02 / PLAY</div>
+        <h3>Мультиплеер</h3>
+        <p>Играй вместе с друзьями и открывай новые миры.</p>
+      </div>
+      <div class="card">
+        <div class="number">03 / AI</div>
+        <h3>AI-Сборка</h3>
+        <p>Помощь в подборе совместимых модов для сборки.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <div class="section-label">// 02 — DOWNLOAD</div>
+    <h2>Готов к игре?</h2>
+    <p>Следи за обновлениями PocoLauncher.</p>
+    <a class="button" href="#" onclick="alert('Ссылка на APK пока не добавлена');return false">[ DOWNLOAD — SOON ]</a>
+  </section>
+
+</main>
+
+<footer>
+  <div>© 2026 <span>POCOLAUNCHER</span></div>
+</footer>
+
+
+
+
+<script id="poco-compact-script">
+document.addEventListener("DOMContentLoaded",()=>{
+ const nav=document.querySelector(".poco-nav");
+ if(!nav)return;
+ const buttons=nav.querySelectorAll(".poco-tab");
+ buttons.forEach(button=>button.addEventListener("click",()=>{
+  const target=document.getElementById("poco-"+button.dataset.tab);
+  if(!target)return;
+  buttons.forEach(b=>b.classList.toggle("active",b===button));
+  document.querySelectorAll(".poco-page").forEach(p=>p.classList.toggle("active",p===target));
+ }));
+});
+</script>
+<script id="poco-snow-script">
+(()=>{
+ const canvas=document.getElementById("poco-snow");
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d",{alpha:true});
+ if(!ctx)return;
+
+ let w=0,h=0,flakes=[],raf=0;
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const mobile=window.matchMedia("(max-width: 700px)").matches;
+ const count=reduced?0:(mobile?45:100);
+
+ function resize(){
+  const dpr=Math.min(window.devicePixelRatio||1,1.5);
+  w=window.innerWidth;
+  h=window.innerHeight;
+  canvas.width=Math.round(w*dpr);
+  canvas.height=Math.round(h*dpr);
+  canvas.style.width=w+"px";
+  canvas.style.height=h+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  flakes=Array.from({length:count},()=>({
+   x:Math.random()*w,
+   y:Math.random()*h,
+   r:Math.random()*2.2+.6,
+   speed:Math.random()*.75+.3,
+   drift:Math.random()*.7-.35,
+   phase:Math.random()*Math.PI*2,
+   alpha:Math.random()*.55+.25
+  }));
+ }
+ function draw(){
+  ctx.clearRect(0,0,w,h);
+  for(const f of flakes){
+   f.phase+=.012;
+   f.y+=f.speed;
+   f.x+=f.drift+Math.sin(f.phase)*.25;
+   if(f.y>h+5){f.y=-5;f.x=Math.random()*w}
+   if(f.x>w+5)f.x=-5;
+   if(f.x<-5)f.x=w+5;
+
+   ctx.beginPath();
+   ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+   ctx.fillStyle="rgba(220,255,235,"+f.alpha+")";
+   ctx.shadowBlur=f.r>1.7?8:3;
+   ctx.shadowColor="#baffd0";
+   ctx.fill();
+  }
+  ctx.shadowBlur=0;
+  raf=requestAnimationFrame(draw);
+ }
+ resize();
+ window.addEventListener("resize",resize,{passive:true});
+ document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){cancelAnimationFrame(raf)}
+  else if(!reduced){draw()}
+ });
+ if(!reduced)draw();
+})();
+</script>
+
+
+
+
+</body>
+</html>
