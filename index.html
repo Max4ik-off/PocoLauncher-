@@ -507,6 +507,36 @@ a{transition:color .2s}
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+
+<style id="poco-download-style">
+#poco-download {
+  max-width: 760px;
+  margin: 55px auto;
+  padding: 28px;
+  border: 1px solid rgba(75,255,130,.3);
+  border-radius: 24px;
+  background: linear-gradient(145deg,rgba(20,65,37,.72),rgba(5,15,9,.92));
+  box-shadow: 0 0 35px rgba(40,255,100,.10);
+  text-align: center;
+  color: #eaffef;
+}
+#poco-download h2 { font-size: 27px; margin: 0 0 12px; }
+#poco-download p { color: #b7d9c0; line-height: 1.6; }
+#poco-download a {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 15px 28px;
+  border-radius: 13px;
+  background: #42f477;
+  color: #06200e;
+  font-weight: 800;
+  text-decoration: none;
+  transition: .2s;
+}
+#poco-download a:active { transform: scale(.97); }
+#poco-download small { display:block; margin-top:14px; color:#91b99c; }
+</style>
+
 </head>
 <body>
 
@@ -641,6 +671,16 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 
+
+
+<section id="poco-download">
+  <h2>POCOLAUNCHER 2.9.2</h2>
+  <p>Скачай PocoLauncher для Android.</p>
+  <a href="https://github.com/Max4ik-off/PocoLauncher-/releases/download/v2.9.2/PocoLauncher-Debug-2.9.2.apk">
+    Скачать APK
+  </a>
+  <small>Android · Debug-сборка · 399 МБ</small>
+</section>
 
 </body>
 </html>
